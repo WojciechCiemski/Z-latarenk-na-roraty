@@ -3,15 +3,18 @@
 
   const ink = "#28243b";
   const characters = [
-    { id: "blonde", label: "Marysia", description: "Jasne włosy i malinowy płaszcz" },
-    { id: "fringe", label: "Hanusia", description: "Ciemny blond i fioletowy płaszcz" },
-    { id: "curls", label: "Antoś", description: "Ciemne loki i zielony szalik" },
-    { id: "ginger", label: "Leoś", description: "Rude włosy i niebieska kurtka" },
+    { id: "blonde", label: "Marysia" },
+    { id: "fringe", label: "Hanusia" },
+    { id: "curls", label: "Antoś" },
+    { id: "ginger", label: "Leoś" },
+    { id: "maja", label: "Maja" },
+    { id: "jula", label: "Jula" },
+    { id: "pawel", label: "Paweł" },
   ];
 
   const outfits = {
     blonde: {
-      hair: "#e4ad55", hairLight: "#ffe2a0", hairShade: "#a36745",
+      hair: "#e4ad55", hairLight: "#ffe2a0", hairShade: "#a36745", hairLength: 13,
       skin: "#f6ba8e", skinLight: "#ffdbab", blush: "#d68683",
       coat: "#ad4167", coatLight: "#e76b85", coatShade: "#702a58",
       scarf: "#67c4bd", scarfLight: "#b0e8d2", pants: "#555075", boot: "#59394e",
@@ -29,10 +32,28 @@
       scarf: "#64ab70", scarfLight: "#a2d890", pants: "#435064", boot: "#51404c",
     },
     ginger: {
-      hair: "#bd6744", hairLight: "#f4a862", hairShade: "#8b4a47",
+      hair: "#dab568", hairLight: "#ffeaac", hairShade: "#aa8148",
       skin: "#f4b58f", skinLight: "#ffdaa7", blush: "#d38580",
       coat: "#487ab6", coatLight: "#79b3d4", coatShade: "#365787",
       scarf: "#da8758", scarfLight: "#ffc680", pants: "#534d71", boot: "#443d5b",
+    },
+    maja: {
+      hair: "#49343c", hairLight: "#856458", hairShade: "#312735", hairLength: 14,
+      skin: "#d99a77", skinLight: "#f4bb91", blush: "#c37b76",
+      coat: "#894bae", coatLight: "#cd86d9", coatShade: "#582c7a",
+      scarf: "#63a6b0", scarfLight: "#b3ddd6", pants: "#4b4662", boot: "#45344e",
+    },
+    jula: {
+      hair: "#22232f", hairLight: "#62637d", hairShade: "#161824", hairLength: 15,
+      skin: "#eeb58f", skinLight: "#ffd6ac", blush: "#d68883",
+      coat: "#252a32", coatLight: "#626977", coatShade: "#171b25",
+      scarf: "#b0808c", scarfLight: "#e8b3b0", pants: "#4a4b64", boot: "#34384c",
+    },
+    pawel: {
+      hair: "#d4bd90", hairLight: "#f6e5bb", hairShade: "#9b805f",
+      skin: "#efb28b", skinLight: "#ffdab0", blush: "#d8847b",
+      coat: "#bd3e47", coatLight: "#f37772", coatShade: "#812844",
+      scarf: "#718690", scarfLight: "#c3d6d3", pants: "#4c4e6d", boot: "#503744",
     },
   };
 
@@ -89,16 +110,18 @@
 
   function drawHairTail(ctx, outfit, x, y, wind, slide) {
     const carry = slide ? 4 : wind;
+    const length = slide ? 5 : outfit.hairLength;
+    const bottom = y + 10 + length;
     rect(ctx, ink, x - 8 - carry, y + 6, 8 + carry, 10);
-    rect(ctx, ink, x - 10 - carry, y + 10, 9, slide ? 5 : 13);
-    if (!slide) rect(ctx, ink, x - 8 - carry, y + 23, 5, 1);
+    rect(ctx, ink, x - 10 - carry, y + 10, 9, length);
+    if (!slide) rect(ctx, ink, x - 8 - carry, bottom, 5, 1);
     rect(ctx, outfit.hairShade, x - 7 - carry, y + 6, 7 + carry, 8);
-    rect(ctx, outfit.hair, x - 9 - carry, y + 9, 7, slide ? 5 : 12);
-    rect(ctx, outfit.hairLight, x - 8 - carry, y + 9, 2, slide ? 3 : 10);
+    rect(ctx, outfit.hair, x - 9 - carry, y + 9, 7, slide ? 5 : length - 1);
+    rect(ctx, outfit.hairLight, x - 8 - carry, y + 9, 2, slide ? 3 : length - 3);
     if (!slide) {
       rect(ctx, outfit.hairShade, x - 5 - carry, y + 14, 2, 7);
-      rect(ctx, outfit.hairShade, x - 8 - carry, y + 21, 5, 2);
-      rect(ctx, outfit.hair, x - 7 - carry, y + 20, 3, 2);
+      rect(ctx, outfit.hairShade, x - 8 - carry, bottom - 2, 5, 2);
+      rect(ctx, outfit.hair, x - 7 - carry, bottom - 3, 3, 2);
     }
   }
 
@@ -141,17 +164,13 @@
       rect(ctx, outfit.hairLight, 2, 4, 4, 1);
       rect(ctx, outfit.hair, -6, 8, 3, 4);
     } else if (id === "curls") {
-      rect(ctx, ink, -4, -2, 5, 2);
-      rect(ctx, ink, 2, -1, 4, 2);
-      rect(ctx, outfit.hair, -7, 0, 4, 5);
-      rect(ctx, outfit.hair, -3, -1, 4, 5);
-      rect(ctx, outfit.hair, 1, 0, 5, 5);
-      rect(ctx, outfit.hair, 5, 2, 2, 3);
-      rect(ctx, outfit.hairLight, -5, 1, 2, 2);
-      rect(ctx, outfit.hairLight, -2, 0, 2, 2);
-      rect(ctx, outfit.hairLight, 2, 1, 3, 1);
-      rect(ctx, outfit.hairLight, 4, 3, 2, 1);
-    } else {
+      rect(ctx, ink, -5, -1, 10, 3);
+      rect(ctx, outfit.hair, -6, 1, 12, 4);
+      rect(ctx, outfit.hair, -6, 4, 2, 3);
+      rect(ctx, outfit.hairLight, -4, 1, 7, 1);
+      rect(ctx, outfit.hairLight, -1, 2, 4, 1);
+      rect(ctx, outfit.hairShade, 3, 4, 3, 1);
+    } else if (id === "ginger") {
       rect(ctx, ink, -6, -1, 4, 4);
       rect(ctx, ink, -8, 0, 3, 3);
       rect(ctx, ink, 1, -2, 4, 3);
@@ -161,6 +180,26 @@
       rect(ctx, outfit.hairLight, -2, 2, 6, 1);
       rect(ctx, outfit.hairLight, 2, -1, 2, 3);
       rect(ctx, "#b87164", 5, 9, 1, 1);
+    } else if (id === "maja") {
+      rect(ctx, outfit.hair, -6, 3, 11, 2);
+      rect(ctx, outfit.hair, -6, 5, 3, 7);
+      rect(ctx, outfit.hairLight, -5, 2, 6, 1);
+      rect(ctx, outfit.hairLight, -6, 4, 1, 5);
+      rect(ctx, outfit.hairShade, 4, 3, 2, 2);
+    } else if (id === "jula") {
+      rect(ctx, outfit.hair, -6, 3, 12, 2);
+      rect(ctx, outfit.hair, -6, 5, 4, 7);
+      rect(ctx, outfit.hairShade, -4, 7, 2, 5);
+      rect(ctx, outfit.hairLight, -4, 2, 7, 1);
+      rect(ctx, outfit.hairLight, -5, 4, 1, 6);
+      rect(ctx, outfit.hair, 3, 4, 3, 2);
+    } else if (id === "pawel") {
+      rect(ctx, ink, -3, -1, 7, 2);
+      rect(ctx, outfit.hair, -6, 1, 11, 3);
+      rect(ctx, outfit.hairLight, -3, 0, 6, 1);
+      rect(ctx, outfit.hairLight, -4, 2, 7, 1);
+      rect(ctx, outfit.hairShade, -5, 4, 2, 3);
+      rect(ctx, outfit.hair, 4, 2, 2, 2);
     }
     ctx.restore();
   }
@@ -224,7 +263,7 @@
     rect(ctx, "#ffcb94", lean, shoulderY + 5, 1, 1);
     rect(ctx, "#f7b981", lean, shoulderY + 8, 1, 1);
 
-    if (id === "blonde") drawHairTail(ctx, outfit, lean + 1, headY, wind, false);
+    if (outfit.hairLength) drawHairTail(ctx, outfit, lean + 1, headY, wind, false);
     const blink = action === "stumble" || Math.floor(time * 12) % 47 === 45;
     drawHead(ctx, id, outfit, lean + 1, headY, blink);
     rect(ctx, ink, lean - 5, shoulderY + 1, 10, 4);
@@ -253,7 +292,7 @@
     rect(ctx, ink, -14, -12 - flutter, 12, 4);
     rect(ctx, outfit.scarf, -13, -11 - flutter, 12, 2);
     rect(ctx, outfit.scarfLight, -12, -11 - flutter, 7, 1);
-    if (id === "blonde") drawHairTail(ctx, outfit, 2, -17, flutter, true);
+    if (outfit.hairLength) drawHairTail(ctx, outfit, 2, -17, flutter, true);
     drawHead(ctx, id, outfit, 4, -17, false);
     rect(ctx, outfit.scarf, 0, -6, 8, 2);
     rect(ctx, outfit.scarfLight, 2, -6, 6, 1);
@@ -358,25 +397,62 @@
   }
 
   const obstacles = { snow, sled, branch, awning };
+  const obstacleSprites = new Map();
 
-  function drawObstacle(ctx, { kind, x, y, width, height, level = 0 }) {
+  function getObstacleSprite({ kind, width, height, level = 0 }) {
     if (!Object.hasOwn(obstacles, kind)) return;
-    const left = Math.round(x);
-    const top = Math.round(y);
-    if (kind === "branch") {
-      const end = left + width;
-      strokePixels(ctx, "#453b4c", end + 4, top + 8, end + 8, top + 60, 6);
-      strokePixels(ctx, "#6a5158", end + 3, top + 11, end + 6, top + 54, 2);
-      strokePixels(ctx, "#533f52", end - 3, top + 21, end + 6, top + 16, 5);
-    }
+    const key = `${kind}:${width}:${height}:${level}`;
+    if (obstacleSprites.has(key)) return obstacleSprites.get(key);
+
+    // Reserve one pixel on each edge for the outline.
+    const shape = document.createElement("canvas");
+    shape.width = width + 2;
+    shape.height = height + 2;
+    const shapeContext = shape.getContext("2d");
     const paint = (color, dx, dy, w, h) => {
       const x1 = Math.round(dx * width / 28);
       const y1 = Math.round(dy * height / 14);
       const x2 = Math.round((dx + w) * width / 28);
       const y2 = Math.round((dy + h) * height / 14);
-      rect(ctx, color, left + x1, top + y1, x2 - x1, y2 - y1);
+      rect(shapeContext, color, x1 + 1, y1 + 1, x2 - x1, y2 - y1);
     };
     obstacles[kind](paint, level);
+
+    const contour = document.createElement("canvas");
+    contour.width = shape.width;
+    contour.height = shape.height;
+    const contourContext = contour.getContext("2d");
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      contourContext.drawImage(shape, dx, dy);
+    }
+    contourContext.globalCompositeOperation = "source-in";
+    rect(contourContext, "#df675ee6", 0, 0, contour.width, contour.height);
+    contourContext.globalCompositeOperation = "destination-out";
+    contourContext.drawImage(shape, 0, 0);
+
+    const sprite = { shape, contour };
+    obstacleSprites.set(key, sprite);
+    return sprite;
+  }
+
+  function drawObstacle(ctx, obstacle) {
+    const sprite = getObstacleSprite(obstacle);
+    if (!sprite) return;
+    const left = Math.round(obstacle.x);
+    const top = Math.round(obstacle.y);
+    if (obstacle.kind === "branch") {
+      const end = left + obstacle.width;
+      strokePixels(ctx, "#453b4c", end + 4, top + 8, end + 8, top + 60, 6);
+      strokePixels(ctx, "#6a5158", end + 3, top + 11, end + 6, top + 54, 2);
+      strokePixels(ctx, "#533f52", end - 3, top + 21, end + 6, top + 16, 5);
+    }
+    ctx.drawImage(sprite.shape, left - 1, top - 1);
+  }
+
+  function drawObstacleContour(ctx, obstacle) {
+    const sprite = getObstacleSprite(obstacle);
+    if (!sprite) return;
+    ctx.drawImage(sprite.contour, Math.round(obstacle.x) - 1, Math.round(obstacle.y) - 1);
   }
 
   function drawMatch(ctx, { x, y, time = 0 }) {
@@ -405,5 +481,5 @@
     ctx.restore();
   }
 
-  window.RoratySprites = { characters, drawCharacter, drawObstacle, drawMatch };
+  window.RoratySprites = { characters, drawCharacter, drawObstacle, drawObstacleContour, drawMatch };
 })();

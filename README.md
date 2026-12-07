@@ -1,10 +1,10 @@
 # Z latarenką na roraty
 
-Zimowa platformówka w pixel arcie dla dzieci w wieku 5–11 lat. Wybierz jedną z czterech postaci i dotrzyj przez uliczkę, most i rynek do kościoła.
+Zimowa platformówka w pixel arcie dla dzieci w wieku 5–11 lat. Wybierz jedną z siedmiu postaci i dotrzyj przez uliczkę, most i rynek do kościoła.
 
 ## Gra na komputerze
 
-Otwórz plik `index.html` w przeglądarce. Gra startuje po wyborze postaci i naciśnięciu **Graj**.
+Otwórz plik `index.html` w przeglądarce. Wybierz postać strzałkami **←** i **→** lub przyciskami obok podglądu, a potem naciśnij **Graj**.
 
 - **Spacja** lub **↑** pozwala przeskoczyć zaspę albo sanki.
 - **↓** pozwala prześlizgnąć się pod niską gałęzią lub daszkiem.

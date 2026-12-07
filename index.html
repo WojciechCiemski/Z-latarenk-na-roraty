@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#111a2b">
   <meta name="description" content="Wybierz postać, zbieraj zapałki i dobiegnij na roraty w zimowym miasteczku.">
   <title>Z latarenką na roraty</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <script src="./scenery.js" defer></script>
-  <script src="./sprites.js" defer></script>
+  <script src="./sprites.js?v=2" defer></script>
   <script src="./audio.js" defer></script>
   <script src="./levels.js" defer></script>
-  <script src="./game.js" defer></script>
+  <script src="./game.js?v=2" defer></script>
 </head>
 <body>
   <main class="game" id="game" data-phase="menu">
@@ -65,7 +65,21 @@
           <h2 id="selection-title">Wybierz postać</h2>
           <p>Po drodze na roraty zbieraj zapałki, żeby latarenka świeciła aż do kościoła.</p>
         </div>
-        <div class="roster" id="roster" role="group" aria-labelledby="selection-title"></div>
+        <div class="character-picker" role="group" aria-labelledby="selection-title">
+          <button class="character-arrow" id="previous-character" type="button" aria-label="Poprzednia postać">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="character-profile">
+            <canvas id="character-preview" width="64" height="52" aria-hidden="true"></canvas>
+            <div class="character-label" aria-live="polite" aria-atomic="true">
+              <strong id="character-name"></strong>
+              <span id="character-position"></span>
+            </div>
+          </div>
+          <button class="character-arrow" id="next-character" type="button" aria-label="Następna postać">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
         <button class="primary start" type="button" id="start">Graj <span aria-hidden="true">→</span></button>
         <details class="music-credits">
           <summary>Muzyka i licencje</summary>

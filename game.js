@@ -3,6 +3,7 @@
 
   const scenery = window.RoratyScenery;
   const sprites = window.RoratySprites;
+  const { characters } = sprites;
   const audio = window.RoratyAudio;
   const { ground, start, checkpoint, finish, levels } = window.RoratyTracks;
   const get = (id) => document.getElementById(id);
@@ -22,7 +23,13 @@
   const pauseButton = get("pause");
   const muteButton = get("mute");
   const soundStatus = get("sound-status");
-  const roster = get("roster");
+  const previousCharacter = get("previous-character");
+  const nextCharacter = get("next-character");
+  const characterName = get("character-name");
+  const characterPosition = get("character-position");
+  const preview = get("character-preview");
+  const previewContext = preview.getContext("2d");
+  previewContext.imageSmoothingEnabled = false;
   const hud = get("hud");
   const lightPanel = get("light-panel");
   const meter = get("light-meter");
@@ -49,7 +56,7 @@
   const FINALE_SECONDS = 6;
 
   let phase = "menu";
-  let selected = sprites.characters[0].id;
+  let selectedIndex = 0;
   let muted = false;
   let run;
   let animationTime = 0;
@@ -59,38 +66,13 @@
   let accumulator = 0;
   let lightPercent = -1;
   let dirty = true;
-  const previews = [];
-
   scene.tabIndex = -1;
 
-  for (const [index, character] of sprites.characters.entries()) {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "character-card";
-    card.dataset.character = character.id;
-    card.setAttribute("aria-pressed", String(character.id === selected));
-    const preview = document.createElement("canvas");
-    preview.width = 72;
-    preview.height = 47;
-    preview.setAttribute("aria-hidden", "true");
-    const label = document.createElement("strong");
-    label.textContent = character.label;
-    const description = document.createElement("small");
-    description.textContent = character.description;
-    card.append(preview, label, description);
-    card.addEventListener("click", () => choose(character.id));
-    roster.append(card);
-    const previewContext = preview.getContext("2d");
-    previewContext.imageSmoothingEnabled = false;
-    previews.push({ card, character, previewContext, index });
-  }
-
-  function choose(character) {
-    selected = character;
-    for (const preview of previews) {
-      preview.card.setAttribute("aria-pressed", String(preview.character.id === selected));
-    }
-    dirty = true;
+  function chooseCharacter(direction) {
+    selectedIndex = (selectedIndex + direction + characters.length) % characters.length;
+    characterName.textContent = characters[selectedIndex].label;
+    characterPosition.textContent = `${selectedIndex + 1} / ${characters.length}`;
+    draw();
   }
 
   function loadSection(level, reachedCheckpoint = false) {
@@ -164,7 +146,7 @@
     } else if (running) {
       scene.focus({ preventScroll: true });
     } else if (menu) {
-      previews.find(({ character }) => character.id === selected)?.card.focus({ preventScroll: true });
+      startButton.focus({ preventScroll: true });
     }
 
     if (menu) audio.stop();
@@ -363,17 +345,25 @@
     }
     scenery.draw(context, { level: run.level, cameraX, time: animationTime, finishX: finish });
     drawCheckpoint(checkpoint - cameraX, animationTime);
+    const visibleObstacles = [];
     for (const obstacle of level.obstacles) {
       const x = obstacle.x - cameraX;
       if (x < -80 || x > width + 70) continue;
-      sprites.drawObstacle(context, { ...obstacle, x, time: animationTime, level: run.level });
+      const screenObstacle = { ...obstacle, x, level: run.level };
+      visibleObstacles.push(screenObstacle);
+      sprites.drawObstacle(context, screenObstacle);
     }
     sprites.drawCharacter(context, {
-      id: selected, x: heroX, y: heroY, action, time: animationTime - run.actionSince, lantern: run.light > 0
+      id: characters[selectedIndex].id, x: heroX, y: heroY,
+      action, time: animationTime - run.actionSince, lantern: run.light > 0
     });
     const lightX = heroX + (action === "slide" ? 15 : 13);
     const lightY = heroY - (action === "slide" ? 9 : 15);
     illuminate(lightX, lightY, run.light);
+
+    for (const obstacle of visibleObstacles) {
+      sprites.drawObstacleContour(context, obstacle);
+    }
 
     for (const match of level.matches) {
       const x = match.x - cameraX;
@@ -385,18 +375,14 @@
 
   function drawMenu() {
     const cameraX = 162;
+    const id = characters[selectedIndex].id;
     scenery.draw(context, { level: 0, cameraX, time: animationTime, finishX: finish });
-    sprites.drawCharacter(context, { id: selected, x: 126, y: ground, action: "idle", time: animationTime });
+    sprites.drawCharacter(context, { id, x: 126, y: ground, action: "idle", time: animationTime });
     illuminate(139, ground - 15, 1);
     sprites.drawMatch(context, { x: 297, y: ground - 18, time: animationTime });
-    if (animationTime - menuPreviewTime < 1 / 20) return;
     menuPreviewTime = animationTime;
-    for (const { character, previewContext, index } of previews) {
-      previewContext.clearRect(0, 0, 72, 47);
-      sprites.drawCharacter(previewContext, {
-        id: character.id, x: 34, y: 44, action: "idle", time: animationTime + index * 0.2, lantern: false
-      });
-    }
+    previewContext.clearRect(0, 0, preview.width, preview.height);
+    sprites.drawCharacter(previewContext, { id, x: 32, y: 47, action: "idle", time: animationTime, lantern: false });
   }
 
   function drawFinale() {
@@ -414,7 +400,8 @@
     }
     const heroX = Math.round(120 + Math.min(3.2, finaleTime) * 32);
     sprites.drawCharacter(context, {
-      id: selected, x: heroX, y: ground, action: finaleTime < 3.2 ? "enter" : "idle", time: animationTime
+      id: characters[selectedIndex].id, x: heroX, y: ground,
+      action: finaleTime < 3.2 ? "enter" : "idle", time: animationTime
     });
     if (finaleTime < 0.65) {
       context.fillStyle = `rgba(14, 19, 34, ${1 - finaleTime / 0.65})`;
@@ -478,6 +465,8 @@
     audio.start();
     loadSection(0);
   });
+  previousCharacter.addEventListener("click", () => chooseCharacter(-1));
+  nextCharacter.addEventListener("click", () => chooseCharacter(1));
   pauseButton.addEventListener("click", () => setPhase("paused"));
   muteButton.addEventListener("click", () => {
     muted = !muted;
@@ -518,8 +507,14 @@
       buttons[next].focus();
       return;
     }
-    if (phase !== "running" || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.code;
+    if (phase === "menu" && (key === "ArrowLeft" || key === "ArrowRight")) {
+      event.preventDefault();
+      if (!event.repeat) chooseCharacter(key === "ArrowLeft" ? -1 : 1);
+      return;
+    }
+    if (phase !== "running") return;
     if (key === "Space" && event.target instanceof HTMLButtonElement) return;
     if (key === "Space" || key === "ArrowUp" || key === "ArrowDown") {
       event.preventDefault();
@@ -529,6 +524,7 @@
 
   portrait.addEventListener("change", updateEnvironment);
   document.addEventListener("visibilitychange", updateEnvironment);
+  chooseCharacter(0);
   updateEnvironment();
   requestAnimationFrame(frame);
 })();
