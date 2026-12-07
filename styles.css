@@ -182,7 +182,7 @@ h1 {
 
 .character-profile canvas {
   display: block;
-  width: min(100%, 164px);
+  width: min(100%, 192px);
   height: auto;
   image-rendering: pixelated;
 }

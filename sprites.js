@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const ink = "#28243b";
+  const ink = "#29263b";
   const characters = [
     { id: "blonde", label: "Marysia" },
     { id: "fringe", label: "Hanusia" },
@@ -14,58 +14,62 @@
 
   const outfits = {
     blonde: {
-      hair: "#e4ad55", hairLight: "#ffe2a0", hairShade: "#a36745", hairLength: 13,
-      skin: "#f6ba8e", skinLight: "#ffdbab", blush: "#d68683",
-      coat: "#ad4167", coatLight: "#e76b85", coatShade: "#702a58",
-      scarf: "#67c4bd", scarfLight: "#b0e8d2", pants: "#555075", boot: "#59394e",
+      hair: "#e5b675", hairLight: "#ffe9ba", hairShade: "#a57c57", hairLength: 13,
+      skin: "#efb29a", skinLight: "#ffdbb9", blush: "#df9394", iris: "#6a97ac",
+      coat: "#ad446c", coatLight: "#e47698", coatShade: "#773754", coatHem: 14,
+      scarf: "#64bfbc", scarfLight: "#b4e7d6", pants: "#555075", boot: "#59394e",
     },
     fringe: {
-      hair: "#a3744e", hairLight: "#d8a76e", hairShade: "#6e4a42",
-      skin: "#e8ad86", skinLight: "#f7cd9f", blush: "#d38983",
-      coat: "#7562aa", coatLight: "#b096e0", coatShade: "#4d3e86",
-      scarf: "#edac68", scarfLight: "#ffda8f", pants: "#4b536a", boot: "#483d57",
+      hair: "#aa865d", hairLight: "#e1bc88", hairShade: "#795948",
+      skin: "#e7ae98", skinLight: "#f9d1b3", blush: "#d98a8c", iris: "#658698",
+      coat: "#9881bb", coatLight: "#c8ade3", coatShade: "#65548d", coatHem: 14,
+      scarf: "#ba9dca", scarfLight: "#dfc7de", mitten: "#f2bc77", pants: "#4b536a", boot: "#483d57",
     },
     curls: {
-      hair: "#403040", hairLight: "#765862", hairShade: "#322638",
-      skin: "#bd805e", skinLight: "#df9f73", blush: "#a65c60",
-      coat: "#ac7357", coatLight: "#dc9c6a", coatShade: "#734753",
+      hair: "#34323e", hairLight: "#59576c", hairShade: "#252532",
+      skin: "#d4967d", skinLight: "#efba96", blush: "#bf797b", iris: "#735460", brow: "#503a40",
+      coat: "#9b684f", coatLight: "#d49a71", coatShade: "#694c50",
       scarf: "#64ab70", scarfLight: "#a2d890", pants: "#435064", boot: "#51404c",
     },
     ginger: {
-      hair: "#dab568", hairLight: "#ffeaac", hairShade: "#aa8148",
-      skin: "#f4b58f", skinLight: "#ffdaa7", blush: "#d38580",
-      coat: "#487ab6", coatLight: "#79b3d4", coatShade: "#365787",
+      hair: "#c3a16c", hairLight: "#f2d69a", hairShade: "#957151",
+      skin: "#efb58f", skinLight: "#ffdbb0", blush: "#dc9087", iris: "#7d6d6e",
+      coat: "#4476ad", coatLight: "#82b6d2", coatShade: "#365483",
       scarf: "#da8758", scarfLight: "#ffc680", pants: "#534d71", boot: "#443d5b",
     },
     maja: {
-      hair: "#49343c", hairLight: "#856458", hairShade: "#312735", hairLength: 14,
-      skin: "#d99a77", skinLight: "#f4bb91", blush: "#c37b76",
-      coat: "#894bae", coatLight: "#cd86d9", coatShade: "#582c7a",
-      scarf: "#63a6b0", scarfLight: "#b3ddd6", pants: "#4b4662", boot: "#45344e",
+      hair: "#513b40", hairLight: "#8d675b", hairShade: "#372c38", hairLength: 14,
+      skin: "#db9d83", skinLight: "#f7c39f", blush: "#ca8784", iris: "#795654",
+      coat: "#854d9c", coatLight: "#be81ce", coatShade: "#5b3679", coatHem: 13,
+      scarf: "#658da8", scarfLight: "#a4c7da", mitten: "#b2d8e9", pants: "#4b4662", boot: "#45344e",
     },
     jula: {
-      hair: "#22232f", hairLight: "#62637d", hairShade: "#161824", hairLength: 15,
-      skin: "#eeb58f", skinLight: "#ffd6ac", blush: "#d68883",
-      coat: "#252a32", coatLight: "#626977", coatShade: "#171b25",
-      scarf: "#b0808c", scarfLight: "#e8b3b0", pants: "#4a4b64", boot: "#34384c",
+      hair: "#2b2b36", hairLight: "#777982", hairShade: "#1d202c", hairLength: 15,
+      skin: "#e9ab92", skinLight: "#fbd1ad", blush: "#d38a89", iris: "#6f5057", brow: "#493740",
+      coat: "#31333e", coatLight: "#7c7d8b", coatShade: "#212435", coatHem: 14, quilted: true,
+      scarf: "#a87589", scarfLight: "#dfafbd", pants: "#4a4b64", boot: "#34384c",
     },
     pawel: {
-      hair: "#d4bd90", hairLight: "#f6e5bb", hairShade: "#9b805f",
-      skin: "#efb28b", skinLight: "#ffdab0", blush: "#d8847b",
-      coat: "#bd3e47", coatLight: "#f37772", coatShade: "#812844",
-      scarf: "#718690", scarfLight: "#c3d6d3", pants: "#4c4e6d", boot: "#503744",
+      hair: "#9b826a", hairLight: "#c9ad8a", hairShade: "#725b51",
+      skin: "#e9ae98", skinLight: "#fbd2b1", blush: "#d5918e", iris: "#757c87",
+      coat: "#b6424f", coatLight: "#e67678", coatShade: "#7f384f",
+      scarf: "#718690", scarfLight: "#c3d6d3", pants: "#4c4e6d", boot: "#503744", glasses: true,
     },
   };
 
   const strides = [
-    { far: [-8, 0], near: [8, -1], bob: 0 },
-    { far: [-5, -2], near: [5, 0], bob: 1 },
-    { far: [-2, -6], near: [1, 0], bob: 1 },
-    { far: [2, -6], near: [-4, 0], bob: 0 },
-    { far: [8, -1], near: [-8, 0], bob: 0 },
-    { far: [5, 0], near: [-5, -2], bob: 1 },
-    { far: [1, 0], near: [-2, -6], bob: 1 },
-    { far: [-4, 0], near: [2, -6], bob: 0 },
+    { far: [-8, -1], near: [8, 0], bob: 0 },
+    { far: [-6.5, -3], near: [6.5, 0], bob: 0.5 },
+    { far: [-4, -5.5], near: [4, 0], bob: 1 },
+    { far: [-0.5, -6.5], near: [0.5, 0], bob: 1 },
+    { far: [3, -5.5], near: [-3, 0], bob: 0.5 },
+    { far: [6.5, -3], near: [-6.5, 0], bob: 0 },
+    { far: [8, 0], near: [-8, -1], bob: 0 },
+    { far: [6.5, 0], near: [-6.5, -3], bob: 0.5 },
+    { far: [4, 0], near: [-4, -5.5], bob: 1 },
+    { far: [0.5, 0], near: [-0.5, -6.5], bob: 1 },
+    { far: [-3, 0], near: [3, -5.5], bob: 0.5 },
+    { far: [-6.5, 0], near: [6.5, -3], bob: 0 },
   ];
   const still = { far: [2, 0], near: [-3, 0], bob: 0 };
   const leaps = [
@@ -84,8 +88,13 @@
     ctx.fillRect(x, y, width, height);
   }
 
-  function strokePixels(ctx, color, x, y, endX, endY, width) {
+  function strokePixels(ctx, color, x, y, endX, endY, width, density = 1) {
     ctx.fillStyle = color;
+    x = Math.round(x * density);
+    y = Math.round(y * density);
+    endX = Math.round(endX * density);
+    endY = Math.round(endY * density);
+    width = Math.round(width * density);
     const horizontal = Math.abs(endX - x);
     const vertical = Math.abs(endY - y);
     const stepX = Math.sign(endX - x);
@@ -94,7 +103,7 @@
     const offset = Math.floor(width / 2);
 
     while (true) {
-      ctx.fillRect(x - offset, y - offset, width, width);
+      ctx.fillRect((x - offset) / density, (y - offset) / density, width / density, width / density);
       if (x === endX && y === endY) break;
       const direction = 2 * error;
       if (direction > -vertical) {
@@ -108,214 +117,269 @@
     }
   }
 
-  function drawHairTail(ctx, outfit, x, y, wind, slide) {
-    const carry = slide ? 4 : wind;
-    const length = slide ? 5 : outfit.hairLength;
-    const bottom = y + 10 + length;
-    rect(ctx, ink, x - 8 - carry, y + 6, 8 + carry, 10);
-    rect(ctx, ink, x - 10 - carry, y + 10, 9, length);
-    if (!slide) rect(ctx, ink, x - 8 - carry, bottom, 5, 1);
-    rect(ctx, outfit.hairShade, x - 7 - carry, y + 6, 7 + carry, 8);
-    rect(ctx, outfit.hair, x - 9 - carry, y + 9, 7, slide ? 5 : length - 1);
-    rect(ctx, outfit.hairLight, x - 8 - carry, y + 9, 2, slide ? 3 : length - 3);
-    if (!slide) {
-      rect(ctx, outfit.hairShade, x - 5 - carry, y + 14, 2, 7);
-      rect(ctx, outfit.hairShade, x - 8 - carry, bottom - 2, 5, 2);
-      rect(ctx, outfit.hair, x - 7 - carry, bottom - 3, 3, 2);
+  function shape(ctx, color, vertices) {
+    // Sample at the centers of the finer pixels, independent of canvas scale.
+    const first = Math.floor(Math.min(...vertices.map((vertex) => vertex[1])) * 2);
+    const last = Math.ceil(Math.max(...vertices.map((vertex) => vertex[1])) * 2);
+    const crossings = [];
+    ctx.fillStyle = color;
+    for (let row = first; row < last; row++) {
+      const sampleY = (row + 0.5) / 2;
+      crossings.length = 0;
+      for (let index = 0; index < vertices.length; index++) {
+        const [ax, ay] = vertices[index];
+        const [bx, by] = vertices[(index + 1) % vertices.length];
+        if ((ay > sampleY) === (by > sampleY)) continue;
+        crossings.push(ax + (bx - ax) * (sampleY - ay) / (by - ay));
+      }
+      crossings.sort((left, right) => left - right);
+      for (let index = 0; index < crossings.length; index += 2) {
+        const left = Math.ceil(crossings[index] * 2 - 0.5);
+        const right = Math.ceil(crossings[index + 1] * 2 - 0.5);
+        ctx.fillRect(left / 2, row / 2, (right - left) / 2, 0.5);
+      }
     }
-  }
-
-  function drawHead(ctx, id, outfit, x, y, blink) {
-    ctx.save();
-    ctx.translate(x, y);
-    rect(ctx, ink, -5, 0, 10, 2);
-    rect(ctx, ink, -7, 2, 14, 9);
-    rect(ctx, ink, -5, 11, 12, 3);
-    rect(ctx, ink, 7, 6, 2, 5);
-    if (id === "fringe") {
-      rect(ctx, ink, -8, 5, 4, 10);
-      rect(ctx, outfit.hair, -7, 5, 3, 9);
-      rect(ctx, outfit.hairLight, -7, 7, 1, 4);
-    }
-    rect(ctx, outfit.skin, -5, 4, 11, 8);
-    rect(ctx, outfit.skinLight, -3, 4, 9, 6);
-    rect(ctx, outfit.skinLight, 6, 7, 2, 3);
-    rect(ctx, outfit.skin, -3, 12, 8, 1);
-    rect(ctx, outfit.blush, 2, 9, 4, 1);
-    rect(ctx, "#644454", 5, 11, 2, 1);
-    rect(ctx, ink, 4, blink ? 8 : 6, 2, blink ? 1 : 2);
-    if (!blink) rect(ctx, "#fff1c8", 4, 6, 1, 1);
-
-    rect(ctx, outfit.hair, -5, 1, 10, 3);
-    rect(ctx, outfit.hairShade, -6, 4, 3, 7);
-    rect(ctx, outfit.hairLight, -4, 1, 5, 1);
-    rect(ctx, outfit.hair, -5, 3, 8, 2);
-    rect(ctx, outfit.skin, -4, 7, 2, 3);
-    if (id === "blonde") {
-      rect(ctx, outfit.hair, 1, 2, 5, 3);
-      rect(ctx, outfit.hairLight, -5, 3, 8, 1);
-      rect(ctx, outfit.hairLight, -5, 4, 2, 3);
-      rect(ctx, "#ffcd96", -4, 9, 1, 1);
-    } else if (id === "fringe") {
-      rect(ctx, ink, 4, 1, 3, 2);
-      rect(ctx, outfit.hair, -4, 3, 11, 3);
-      rect(ctx, outfit.hairShade, -1, 5, 4, 2);
-      rect(ctx, outfit.hairLight, -3, 2, 6, 1);
-      rect(ctx, outfit.hairLight, 2, 4, 4, 1);
-      rect(ctx, outfit.hair, -6, 8, 3, 4);
-    } else if (id === "curls") {
-      rect(ctx, ink, -5, -1, 10, 3);
-      rect(ctx, outfit.hair, -6, 1, 12, 4);
-      rect(ctx, outfit.hair, -6, 4, 2, 3);
-      rect(ctx, outfit.hairLight, -4, 1, 7, 1);
-      rect(ctx, outfit.hairLight, -1, 2, 4, 1);
-      rect(ctx, outfit.hairShade, 3, 4, 3, 1);
-    } else if (id === "ginger") {
-      rect(ctx, ink, -6, -1, 4, 4);
-      rect(ctx, ink, -8, 0, 3, 3);
-      rect(ctx, ink, 1, -2, 4, 3);
-      rect(ctx, outfit.hair, -6, 0, 11, 4);
-      rect(ctx, outfit.hair, 5, 2, 2, 3);
-      rect(ctx, outfit.hairLight, -5, 0, 3, 1);
-      rect(ctx, outfit.hairLight, -2, 2, 6, 1);
-      rect(ctx, outfit.hairLight, 2, -1, 2, 3);
-      rect(ctx, "#b87164", 5, 9, 1, 1);
-    } else if (id === "maja") {
-      rect(ctx, outfit.hair, -6, 3, 11, 2);
-      rect(ctx, outfit.hair, -6, 5, 3, 7);
-      rect(ctx, outfit.hairLight, -5, 2, 6, 1);
-      rect(ctx, outfit.hairLight, -6, 4, 1, 5);
-      rect(ctx, outfit.hairShade, 4, 3, 2, 2);
-    } else if (id === "jula") {
-      rect(ctx, outfit.hair, -6, 3, 12, 2);
-      rect(ctx, outfit.hair, -6, 5, 4, 7);
-      rect(ctx, outfit.hairShade, -4, 7, 2, 5);
-      rect(ctx, outfit.hairLight, -4, 2, 7, 1);
-      rect(ctx, outfit.hairLight, -5, 4, 1, 6);
-      rect(ctx, outfit.hair, 3, 4, 3, 2);
-    } else if (id === "pawel") {
-      rect(ctx, ink, -3, -1, 7, 2);
-      rect(ctx, outfit.hair, -6, 1, 11, 3);
-      rect(ctx, outfit.hairLight, -3, 0, 6, 1);
-      rect(ctx, outfit.hairLight, -4, 2, 7, 1);
-      rect(ctx, outfit.hairShade, -5, 4, 2, 3);
-      rect(ctx, outfit.hair, 4, 2, 2, 2);
-    }
-    ctx.restore();
   }
 
   function drawLeg(ctx, outfit, hipX, hipY, foot, far) {
     const [footX, footY] = foot;
-    const kneeX = Math.round((hipX + footX) / 2) + 1;
-    const kneeY = Math.min(Math.round((hipY + footY) / 2), footY - 3);
-    strokePixels(ctx, ink, hipX, hipY, kneeX, kneeY, 6);
-    strokePixels(ctx, ink, kneeX, kneeY, footX, footY - 3, 5);
-    strokePixels(ctx, far ? "#38364c" : outfit.pants, hipX, hipY, kneeX, kneeY, 4);
-    strokePixels(ctx, far ? "#38364c" : outfit.pants, kneeX, kneeY, footX, footY - 3, 3);
-    rect(ctx, ink, footX - 2, footY - 5, 7, 5);
-    rect(ctx, outfit.boot, footX - 1, footY - 4, 4, 3);
-    rect(ctx, far ? "#5c5264" : "#8d7783", footX - 1, footY - 4, 3, 1);
-    rect(ctx, far ? "#39354a" : "#564b61", footX - 2, footY - 1, 7, 1);
+    const kneeX = Math.round(hipX + footX + 2.5) / 2;
+    const kneeY = Math.min(Math.round(hipY + footY) / 2, footY - 3.5);
+    const cuffX = footX - 0.5;
+    const cuffY = footY - 3.5;
+    const shadow = far ? "#38374c" : "#403b55";
+    strokePixels(ctx, ink, hipX, hipY, kneeX, kneeY, 5.5, 2);
+    strokePixels(ctx, ink, kneeX, kneeY, cuffX, cuffY, 4.5, 2);
+    strokePixels(ctx, far ? shadow : outfit.pants, hipX, hipY, kneeX, kneeY, 4, 2);
+    strokePixels(ctx, shadow, kneeX, kneeY, cuffX, cuffY, 3, 2);
+    if (!far) {
+      strokePixels(ctx, "#93849e6b", hipX + 0.5, hipY + 1, kneeX + 0.5, kneeY, 0.5, 2);
+      strokePixels(ctx, "#756b89", kneeX + 0.5, kneeY + 0.5, cuffX + 0.5, cuffY + 0.5, 0.5, 2);
+    }
+
+    shape(ctx, ink, [
+      [footX - 2.5, footY - 4.5], [footX + 2, footY - 4.5], [footX + 2.5, footY - 2.5],
+      [footX + 4, footY - 2], [footX + 5, footY - 1], [footX + 4.5, footY], [footX - 2.5, footY]
+    ]);
+    shape(ctx, outfit.boot, [
+      [footX - 2, footY - 4], [footX + 1.5, footY - 4], [footX + 2, footY - 2],
+      [footX + 4, footY - 1.5], [footX + 4.5, footY - 1], [footX - 2, footY - 1]
+    ]);
+    rect(ctx, far ? "#6c5a6c" : "#aa8790", footX - 1.5, footY - 3.5, 3, 0.5);
+    rect(ctx, far ? "#4c465a" : "#706277", footX - 2, footY - 0.5, 6, 0.5);
+    if (!far) {
+      rect(ctx, "#b298a4", footX - 0.5, footY - 2.5, 1.5, 0.5);
+      rect(ctx, "#827482", footX + 2, footY - 1.5, 1.5, 0.5);
+    }
   }
 
   function drawLantern(ctx, x, y, time) {
-    rect(ctx, "#443147", x - 2, y - 7, 5, 4);
-    rect(ctx, "#af774c", x - 1, y - 7, 3, 1);
-    rect(ctx, "#6e4750", x - 4, y - 4, 9, 8);
-    rect(ctx, "#eb9751", x - 3, y - 3, 7, 6);
-    rect(ctx, "#ffcf65", x - 2, y - 2, 5, 5);
-    rect(ctx, "#fff0a7", x - 1, y - 1, 3, 3);
-    rect(ctx, "#fff8cb", x, y - (Math.floor(time * 9) % 2), 1, 2);
-    rect(ctx, "#593c4c", x - 4, y + 3, 9, 2);
-    rect(ctx, "#d69d60", x - 2, y + 3, 5, 1);
-    rect(ctx, "#f5c780", x - 3, y - 4, 6, 1);
+    const lx = x - 4;
+    const ly = y - 4;
+    rect(ctx, "#50374b", x - 2, ly - 3, 4.5, 1);
+    rect(ctx, "#c39876", x - 1.5, ly - 3, 3.5, 0.5);
+    rect(ctx, "#8d5a50", x - 2, ly - 2.5, 0.5, 2);
+    rect(ctx, "#936251", x + 2, ly - 2.5, 0.5, 2);
+
+    shape(ctx, "#4e3546", [
+      [lx + 1.5, ly], [lx + 3, ly - 1], [lx + 5, ly - 1], [lx + 7, ly], [lx + 7, ly + 1],
+      [lx + 8.5, ly + 2.5], [lx + 8.5, ly + 6.5], [lx + 7, ly + 7.5],
+      [lx + 7, ly + 8.5], [lx + 1, ly + 8.5], [lx + 1, ly + 7.5], [lx, ly + 6.5],
+      [lx, ly + 2.5], [lx + 1.5, ly + 1]
+    ]);
+    shape(ctx, "#d08c5f", [
+      [lx + 2, ly + 0.5], [lx + 3, ly - 0.5], [lx + 5, ly - 0.5], [lx + 6.5, ly + 0.5],
+      [lx + 6.5, ly + 1], [lx + 2, ly + 1]
+    ]);
+    rect(ctx, "#f5ca87", lx + 2.5, ly, 3, 0.5);
+    shape(ctx, "#da935c", [
+      [lx + 1.5, ly + 2], [lx + 7, ly + 2], [lx + 8, ly + 3],
+      [lx + 8, ly + 6.5], [lx + 6.5, ly + 7.5], [lx + 2, ly + 7.5], [lx + 0.5, ly + 6.5],
+      [lx + 0.5, ly + 3]
+    ]);
+
+    rect(ctx, "#a66453", lx + 1, ly + 3, 0.5, 3.5);
+    rect(ctx, "#f8bb69", lx + 1.5, ly + 2.5, 5.5, 4);
+    rect(ctx, "#f6ca7b", lx + 2.5, ly + 3, 3.5, 4);
+    rect(ctx, "#fff0a5", lx + 3, ly + 4, 2.5, 2.5);
+    const flameTop = Math.floor(time * 10) % 3 === 1 ? 3.5 : 4;
+    rect(ctx, "#fff9dc", lx + 4, ly + flameTop, 1, 6 - flameTop);
+    rect(ctx, "#fff6bf", lx + 3.5, ly + 6, 2, 0.5);
+    rect(ctx, "#b77a57", lx + 6.5, ly + 2, 0.5, 5);
+    rect(ctx, "#ffdf9a", lx + 7, ly + 3, 0.5, 2.5);
+    rect(ctx, "#f5b770", lx + 2, ly + 7.5, 4.5, 0.5);
+    rect(ctx, "#a36f5a", lx + 1, ly + 8, 6, 0.5);
+  }
+
+  function drawCoat(ctx, outfit, x, y, sway, lantern) {
+    const hem = outfit.coatHem ?? 12;
+    const flapX = x - 6 - sway;
+    shape(ctx, ink, [
+      [x - 3.5, y + 0.5], [x + 3.5, y + 1], [x + 6, y + 3.5], [x + 6.5, y + 8],
+      [x + 5, y + hem - 0.5], [x + 1, y + hem + 0.5], [flapX, y + hem - 0.5],
+      [flapX - 1, y + hem - 1.5], [x - 6, y + 6], [x - 6.5, y + 3]
+    ]);
+    shape(ctx, outfit.coatShade, [
+      [x - 3.5, y + 1], [x + 3, y + 1.5], [x + 5.5, y + 4], [x + 6, y + 7.5],
+      [x + 4.5, y + hem - 1], [x + 1, y + hem], [flapX, y + hem - 1],
+      [flapX - 0.5, y + hem - 1.5], [x - 5.5, y + 6], [x - 6, y + 3]
+    ]);
+    shape(ctx, outfit.coat, [
+      [x - 3, y + 1.5], [x + 3, y + 2], [x + 5, y + 4], [x + 4.5, y + 7.5],
+      [x + 3.5, y + hem - 2], [x + 0.5, y + hem - 1.5], [flapX + 1, y + hem - 2],
+      [x - 5, y + 7], [x - 4.5, y + 3]
+    ]);
+    shape(ctx, "#f9c6a824", [
+      [x - 3.5, y + 2.5], [x + 0.5, y + 2.5], [x + 0.5, y + 5],
+      [x - 1, y + 8], [x - 3.5, y + 8.5], [x - 4, y + 5]
+    ]);
+    strokePixels(ctx, outfit.coatLight, x - 4.5, y + 6, x - 4, y + 3.5, 0.5, 2);
+    strokePixels(ctx, outfit.coatLight, flapX + 1, y + hem - 2, x - 3, y + hem - 2.5, 0.5, 2);
+    if (outfit.quilted) {
+      strokePixels(ctx, outfit.coatLight, x - 4.5, y + 5, x + 3, y + 6, 0.5, 2);
+      strokePixels(ctx, outfit.coatLight, x - 4.5, y + 7.5, x + 3, y + 8.5, 0.5, 2);
+      strokePixels(ctx, outfit.coatLight, x - 5, y + 10, x + 3, y + 11, 0.5, 2);
+    }
+    const fastener = lantern ? "#e4b088" : "#ac8b8b";
+    strokePixels(ctx, outfit.coatShade, x + 1.5, y + 4, x + 0.5, y + hem - 2.5, 0.5, 2);
+    rect(ctx, fastener, x + 1.5, y + 6.5, 0.5, 0.5);
+    rect(ctx, fastener, x + 1, y + hem - 3.5, 0.5, 0.5);
+    strokePixels(ctx, outfit.coatShade, x - 4.5, y + 8.5, x - 2, y + 9.5, 1, 2);
+    strokePixels(ctx, outfit.coatLight, x - 4, y + 8.5, x - 2, y + 9, 0.5, 2);
+  }
+
+  function drawScarfTail(ctx, outfit, x, y, wind, lift) {
+    const tailX = x - 12 - wind;
+    const tailY = y - lift;
+    shape(ctx, ink, [
+      [x - 3, y + 0.5], [x, y + 1.5], [x - 2, y + 4], [x - 7, y + 3.5],
+      [tailX, tailY + 2], [tailX - 0.5, tailY], [tailX + 1, tailY - 0.5], [x - 8, y + 1]
+    ]);
+    shape(ctx, outfit.scarf, [
+      [x - 3, y + 1], [x - 0.5, y + 1.5], [x - 2.5, y + 3.5], [x - 7, y + 3],
+      [tailX, tailY + 1.5], [tailX + 0.5, tailY], [x - 8, y + 1.5]
+    ]);
+    strokePixels(ctx, outfit.scarfLight, tailX + 1, tailY + 0.5, x - 6, y + 2, 0.5, 2);
+    rect(ctx, outfit.scarfLight, tailX - 0.5, tailY + 0.5, 0.5, 0.5);
+    rect(ctx, outfit.scarf, tailX - 0.5, tailY + 1.5, 1, 0.5);
+  }
+
+  function drawScarfCollar(ctx, outfit, x, y) {
+    shape(ctx, ink, [
+      [x - 5.5, y + 0.5], [x + 5, y + 0.5], [x + 5.5, y + 3],
+      [x + 3, y + 4.5], [x - 4, y + 4], [x - 5.5, y + 2.5]
+    ]);
+    shape(ctx, outfit.scarf, [
+      [x - 5, y + 1], [x + 4.5, y + 1], [x + 5, y + 2.5],
+      [x + 2.5, y + 4], [x - 3.5, y + 3.5], [x - 5, y + 2]
+    ]);
+    strokePixels(ctx, outfit.scarfLight, x - 4.5, y + 1.5, x + 3.5, y + 1.5, 0.5, 2);
+    strokePixels(ctx, outfit.scarfLight, x - 2.5, y + 2, x + 0.5, y + 3, 0.5, 2);
+  }
+
+  function drawMittens(ctx, outfit, x, y, lit) {
+    const mitten = outfit.mitten ?? outfit.scarf;
+    shape(ctx, ink, [[x - 1.5, y], [x - 0.5, y - 2], [x + 2.5, y - 2],
+      [x + 4, y - 1], [x + 4, y + 1], [x + 2.5, y + 2], [x - 0.5, y + 1.5]]);
+    shape(ctx, mitten, [[x - 1, y], [x, y - 1.5], [x + 2.5, y - 1.5],
+      [x + 3.5, y - 0.5], [x + 3.5, y + 1], [x + 2, y + 1.5], [x, y + 1]]);
+    rect(ctx, lit ? "#f8d098" : outfit.scarfLight, x + 0.5, y - 1.5, 1.5, 0.5);
+    rect(ctx, outfit.scarfLight, x + 2.5, y - 0.5, 0.5, 0.5);
+  }
+
+  function drawSleeve(ctx, outfit, x, y, elbowX, elbowY, handX, handY, lantern) {
+    strokePixels(ctx, ink, x, y, elbowX, elbowY, 5, 2);
+    strokePixels(ctx, ink, elbowX, elbowY, handX, handY, 4, 2);
+    strokePixels(ctx, outfit.coatShade, x, y, elbowX, elbowY, 4, 2);
+    strokePixels(ctx, outfit.coatShade, elbowX, elbowY, handX, handY, 3, 2);
+    strokePixels(ctx, outfit.coat, x + 0.5, y - 0.5, elbowX + 0.5, elbowY - 0.5, 3, 2);
+    strokePixels(ctx, outfit.coat, elbowX, elbowY - 0.5, handX, handY - 0.5, 2, 2);
+    strokePixels(ctx, outfit.coatLight, x + 0.5, y - 1.5, elbowX + 0.5, elbowY - 1.5, 0.5, 2);
+    strokePixels(ctx, lantern ? "#f2ba8b" : outfit.coatLight, handX - 2, handY - 1.5, handX - 2, handY, 0.5, 2);
+    drawMittens(ctx, outfit, handX, handY, lantern);
   }
 
   function drawUpright(ctx, id, outfit, action, time, lantern) {
     const moving = action === "run" || action === "enter";
-    const frame = Math.floor(time * (action === "enter" ? 9 : 13)) % strides.length;
+    const frame = Math.floor(time * (action === "enter" ? 14 : 19)) % strides.length;
     let pose = still;
     if (moving) pose = strides[frame];
     if (action === "jump") pose = leaps[Math.min(Math.floor(time * 7), leaps.length - 1)];
     if (action === "stumble") pose = trips[Math.min(Math.floor(time * 9), trips.length - 1)];
-    const bob = pose.bob + (action === "idle" ? Math.floor(time * 2) % 2 : 0);
-    const lean = moving || action === "jump" ? 2 : action === "stumble" ? -2 : 0;
-    const wind = moving ? (frame % 4 < 2 ? 2 : 1) : 0;
-    const headY = -35 + bob;
+    const breath = action === "idle" ? Math.floor(time * 2) % 2 * 0.5 : 0;
+    const bob = pose.bob + breath;
+    const lean = moving || action === "jump" ? 1.5 : action === "stumble" ? -1.5 : 0;
+    const swing = moving ? Math.round(Math.sin(frame * Math.PI / 6) * 2) / 2 : 0;
+    const wind = moving ? 2 + swing : action === "jump" ? 2 : 0;
     const shoulderY = -23 + bob;
-    const handX = action === "stumble" ? 11 : 10 + (moving ? Math.floor(frame / 4) : 0);
-    const handY = action === "stumble" ? -24 : -21 + bob + (frame % 2);
-
-    drawLeg(ctx, outfit, 2, -11 + bob, pose.far, true);
-    drawLeg(ctx, outfit, -2, -11 + bob, pose.near, false);
-
-    const scarfX = -8 - wind + lean;
-    rect(ctx, ink, scarfX - 2, shoulderY - 1, 8 + wind, 4);
-    rect(ctx, outfit.scarf, scarfX - 1, shoulderY, 8 + wind, 2);
-    rect(ctx, outfit.scarfLight, scarfX - 1, shoulderY, 3, 1);
-    rect(ctx, ink, lean - 6, shoulderY + 1, 12, 11);
-    rect(ctx, ink, lean - 7, shoulderY + 6, 14, 8);
-    rect(ctx, outfit.coatShade, lean - 6, shoulderY + 4, 12, 9);
-    rect(ctx, outfit.coat, lean - 5, shoulderY + 2, 10, 10);
-    rect(ctx, outfit.coatLight, lean - 4, shoulderY + 3, 2, 7);
-    rect(ctx, outfit.coatLight, lean + 1, shoulderY + 8, 3, 1);
-    rect(ctx, outfit.coatShade, lean + 3, shoulderY + 8, 1, 3);
-    rect(ctx, "#ffcb94", lean, shoulderY + 5, 1, 1);
-    rect(ctx, "#f7b981", lean, shoulderY + 8, 1, 1);
-
-    if (outfit.hairLength) drawHairTail(ctx, outfit, lean + 1, headY, wind, false);
+    const handX = action === "stumble" ? 10.5 : 9.5 + swing;
+    const handY = action === "stumble" ? -23.5 : -21 + bob + (moving ? Math.abs(swing) : 0);
     const blink = action === "stumble" || Math.floor(time * 12) % 47 === 45;
-    drawHead(ctx, id, outfit, lean + 1, headY, blink);
-    rect(ctx, ink, lean - 5, shoulderY + 1, 10, 4);
-    rect(ctx, outfit.scarf, lean - 5, shoulderY + 1, 9, 3);
-    rect(ctx, outfit.scarfLight, lean - 4, shoulderY + 1, 7, 1);
-    strokePixels(ctx, ink, lean + 3, shoulderY + 6, handX, handY, 5);
-    strokePixels(ctx, outfit.coat, lean + 3, shoulderY + 6, handX, handY, 3);
-    rect(ctx, outfit.coatLight, handX - 3, handY, 2, 2);
-    rect(ctx, ink, handX, handY - 2, 4, 4);
-    rect(ctx, outfit.scarf, handX + 1, handY - 1, 2, 2);
-    if (lantern) drawLantern(ctx, handX + 3, handY + 6, time);
+
+    drawLeg(ctx, outfit, lean + 1, -11 + bob, pose.far, true);
+    drawLeg(ctx, outfit, lean - 1.5, -11 + bob, pose.near, false);
+    drawScarfTail(ctx, outfit, lean, shoulderY, wind, moving ? 1.5 - swing : 0);
+
+    const otherHandX = lean - 6.5 - swing;
+    const otherHandY = shoulderY + 8 + swing;
+    strokePixels(ctx, ink, lean - 4, shoulderY + 4, otherHandX, otherHandY, 4, 2);
+    strokePixels(ctx, outfit.coatShade, lean - 4.5, shoulderY + 4, otherHandX, otherHandY, 3, 2);
+    rect(ctx, outfit.mitten ?? outfit.scarf, otherHandX - 1, otherHandY, 2, 1.5);
+    drawCoat(ctx, outfit, lean, shoulderY, moving ? 1 + swing : 0, lantern);
+
+    window.RoratyRunnerFaces.draw(ctx, {
+      id, outfit, x: lean + 1, y: -35 + bob, blink, lantern, wind: Math.round(wind), slide: false
+    });
+    drawScarfCollar(ctx, outfit, lean, shoulderY);
+    drawSleeve(ctx, outfit, lean + 2, shoulderY + 5, lean + 5.5, shoulderY + 8, handX, handY, lantern);
+    const light = { x: handX + 3 + swing * 0.5, y: handY + 6 };
+    light.x = Math.round(light.x * 2) / 2;
+    if (lantern) drawLantern(ctx, light.x, light.y, time);
+    return light;
   }
 
   function drawSlide(ctx, id, outfit, time, lantern) {
-    drawLeg(ctx, outfit, -3, -6, [8, -1], true);
-    drawLeg(ctx, outfit, -1, -5, [12, 0], false);
-    rect(ctx, ink, -10, -13, 14, 10);
-    rect(ctx, ink, -12, -9, 14, 7);
-    rect(ctx, outfit.coatShade, -11, -8, 13, 5);
-    rect(ctx, outfit.coat, -9, -12, 12, 7);
-    rect(ctx, outfit.coatLight, -8, -11, 9, 2);
-    rect(ctx, outfit.coatLight, -9, -8, 4, 2);
-    rect(ctx, "#f7b981", -3, -6, 1, 1);
+    const flutter = Math.floor(time * 14) % 2;
+    drawLeg(ctx, outfit, -3, -6.5, [8, -1.5], true);
+    drawLeg(ctx, outfit, -1, -5.5, [12, 0], false);
+    drawScarfTail(ctx, outfit, -1, -10.5, 1, 1 + flutter * 0.5);
+    shape(ctx, ink, [[-12.5, -9], [-9.5, -12], [-2, -13.5], [4, -11.5], [4, -7],
+      [2, -4], [-8.5, -2.5], [-12, -3.5], [-13, -6]]);
+    shape(ctx, outfit.coatShade, [[-12, -8.5], [-9.5, -11.5], [-2, -13], [3.5, -11],
+      [3.5, -7], [1.5, -4.5], [-8.5, -3], [-11.5, -4], [-12.5, -6]]);
+    shape(ctx, outfit.coat, [[-11, -8.5], [-8, -11.5], [-2, -12.5], [3, -11],
+      [2.5, -7], [-1, -5.5], [-8.5, -4], [-11, -5.5]]);
+    strokePixels(ctx, outfit.coatLight, -10.5, -8, -5.5, -11.5, 0.5, 2);
+    strokePixels(ctx, outfit.coatLight, -5.5, -11.5, 0, -11.5, 0.5, 2);
+    if (outfit.quilted) {
+      strokePixels(ctx, outfit.coatLight, -10, -7, -1, -9, 0.5, 2);
+      strokePixels(ctx, outfit.coatLight, -8, -5.5, 0.5, -8, 0.5, 2);
+    }
 
-    const flutter = Math.floor(time * 12) % 2;
-    rect(ctx, ink, -14, -12 - flutter, 12, 4);
-    rect(ctx, outfit.scarf, -13, -11 - flutter, 12, 2);
-    rect(ctx, outfit.scarfLight, -12, -11 - flutter, 7, 1);
-    if (outfit.hairLength) drawHairTail(ctx, outfit, 2, -17, flutter, true);
-    drawHead(ctx, id, outfit, 4, -17, false);
-    rect(ctx, outfit.scarf, 0, -6, 8, 2);
-    rect(ctx, outfit.scarfLight, 2, -6, 6, 1);
-    strokePixels(ctx, ink, -4, -6, 12, -7, 4);
-    strokePixels(ctx, outfit.coat, -4, -6, 12, -7, 2);
-    rect(ctx, outfit.coatLight, -3, -7, 7, 1);
-    rect(ctx, outfit.scarf, 11, -8, 3, 2);
-    if (lantern) drawLantern(ctx, 15, -8, time);
+    window.RoratyRunnerFaces.draw(ctx, {
+      id, outfit, x: 4, y: -17, blink: false, lantern, wind: 2 + flutter, slide: true
+    });
+    drawScarfCollar(ctx, outfit, -0.5, -8);
+    drawSleeve(ctx, outfit, -3, -5.5, 4.5, -4.5, 11, -5.5, lantern);
+    const light = { x: 15 + flutter * 0.5, y: -7.5 };
+    if (lantern) drawLantern(ctx, light.x, light.y, time);
+    return light;
   }
 
   function drawCharacter(ctx, { id, x, y, action = "idle", time = 0, scale = 1, opacity = 1, lantern = true }) {
     const character = Object.hasOwn(outfits, id) ? id : "blonde";
     const outfit = outfits[character];
+    const left = Math.round(x);
+    const baseline = Math.round(y);
     ctx.save();
-    ctx.translate(Math.round(x), Math.round(y));
+    ctx.translate(left, baseline);
     ctx.scale(scale, scale);
     ctx.globalAlpha *= opacity;
-    if (action === "slide") {
-      drawSlide(ctx, character, outfit, time, lantern);
-    } else {
-      drawUpright(ctx, character, outfit, action, time, lantern);
-    }
+    const light = action === "slide"
+      ? drawSlide(ctx, character, outfit, time, lantern)
+      : drawUpright(ctx, character, outfit, action, time, lantern);
     ctx.restore();
+    return { x: left + light.x * scale, y: baseline + light.y * scale };
   }
 
   function snow(paint, level) {

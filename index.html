@@ -6,12 +6,14 @@
   <meta name="theme-color" content="#111a2b">
   <meta name="description" content="Wybierz postać, zbieraj zapałki i dobiegnij na roraty w zimowym miasteczku.">
   <title>Z latarenką na roraty</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script src="./scenery.js" defer></script>
-  <script src="./sprites.js?v=2" defer></script>
+  <script src="./runner-faces.js" defer></script>
+  <script src="./sprites.js?v=3" defer></script>
+  <script src="./portraits.js" defer></script>
   <script src="./audio.js" defer></script>
   <script src="./levels.js" defer></script>
-  <script src="./game.js?v=2" defer></script>
+  <script src="./game.js?v=3" defer></script>
 </head>
 <body>
   <main class="game" id="game" data-phase="menu">
@@ -28,7 +30,7 @@
 
     <div class="layout">
       <section class="viewport" aria-label="Plansza gry">
-        <canvas id="scene" width="480" height="270" aria-label="Zimowe miasteczko w pixel arcie">
+        <canvas id="scene" width="960" height="540" aria-label="Zimowe miasteczko w pixel arcie">
           Do gry potrzebna jest przeglądarka obsługująca Canvas.
         </canvas>
         <div class="hud" id="hud" hidden>
@@ -70,7 +72,7 @@
             <span aria-hidden="true">‹</span>
           </button>
           <div class="character-profile">
-            <canvas id="character-preview" width="64" height="52" aria-hidden="true"></canvas>
+            <canvas id="character-preview" width="96" height="80" aria-hidden="true"></canvas>
             <div class="character-label" aria-live="polite" aria-atomic="true">
               <strong id="character-name"></strong>
               <span id="character-position"></span>

@@ -1,8 +1,10 @@
 # Z latarenką na roraty
 
+**[Zagraj online na GitHub Pages](https://wojciechciemski.github.io/Z-latarenk-na-roraty/)**
+
 Zimowa platformówka w pixel arcie dla dzieci w wieku 5–11 lat. Wybierz jedną z siedmiu postaci i dotrzyj przez uliczkę, most i rynek do kościoła.
 
-## Gra na komputerze
+## Gra lokalna na komputerze
 
 Otwórz plik `index.html` w przeglądarce. Wybierz postać strzałkami **←** i **→** lub przyciskami obok podglądu, a potem naciśnij **Graj**.
 
@@ -12,7 +14,7 @@ Otwórz plik `index.html` w przeglądarce. Wybierz postać strzałkami **←** i
 
 Zbieraj zapałki, zanim zgaśnie latarenka. Latarnia w połowie każdego poziomu rozjaśnia drogę i zapisuje miejsce wznowienia w trakcie bieżącej gry.
 
-## Gra na tablecie
+## Gra lokalna na tablecie
 
 Połącz tablet i komputer z tą samą siecią Wi-Fi. Na komputerze uruchom w folderze gry serwer Pythona.
 

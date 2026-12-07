@@ -3,6 +3,7 @@
 
   const scenery = window.RoratyScenery;
   const sprites = window.RoratySprites;
+  const portraits = window.RoratyPortraits;
   const { characters } = sprites;
   const audio = window.RoratyAudio;
   const { ground, start, checkpoint, finish, levels } = window.RoratyTracks;
@@ -10,8 +11,10 @@
   const game = get("game");
   const scene = get("scene");
   const context = scene.getContext("2d", { alpha: false });
+  const width = 480;
+  const height = 270;
+  context.scale(scene.width / width, scene.height / height);
   context.imageSmoothingEnabled = false;
-  const { width, height } = scene;
   const shadow = document.createElement("canvas");
   shadow.width = width;
   shadow.height = height;
@@ -333,6 +336,30 @@
     context.globalAlpha = 1;
   }
 
+  function drawKickedSnow(x, y, action, time) {
+    if (y !== ground || (action !== "run" && action !== "slide")) return;
+    const slide = action === "slide";
+    const age = (time * (slide ? 9 : 19 / 6)) % 1;
+    const spread = age * (slide ? 24 : 16);
+    context.globalAlpha = (1 - age) * (slide ? 0.6 : 0.4);
+    context.fillStyle = "#d1e4eb";
+    context.fillRect(Math.round(x - 9 - spread), ground - Math.round(2 + age * 5), 1.5, 1);
+    context.fillRect(Math.round(x - 7 - spread * 0.72), ground - Math.round(1 + age * 3), 1, 0.5);
+    if (slide) context.fillRect(Math.round(x - 13 - spread * 0.6), ground - Math.round(3 + age * 7), 1, 1);
+    context.globalAlpha = 1;
+  }
+
+  function drawLanternReflection({ x, y }, light) {
+    const strength = light * Math.max(0, 1 - (ground - y) / 58);
+    if (strength <= 0) return;
+    const radius = 16 + light * 12;
+    const reflection = context.createRadialGradient(x, ground, 2, x, ground, radius);
+    reflection.addColorStop(0, `rgba(255, 203, 130, ${strength * 0.42})`);
+    reflection.addColorStop(1, "#ffc37f00");
+    context.fillStyle = reflection;
+    context.fillRect(Math.floor(x - radius), ground, Math.ceil(radius * 2), 5);
+  }
+
   function drawTrail() {
     const cameraX = Math.max(0, Math.round(run.x - 121));
     const heroX = Math.round(run.x - cameraX);
@@ -353,13 +380,14 @@
       visibleObstacles.push(screenObstacle);
       sprites.drawObstacle(context, screenObstacle);
     }
-    sprites.drawCharacter(context, {
+    const actionTime = animationTime - run.actionSince;
+    drawKickedSnow(heroX, heroY, action, actionTime);
+    const lantern = sprites.drawCharacter(context, {
       id: characters[selectedIndex].id, x: heroX, y: heroY,
-      action, time: animationTime - run.actionSince, lantern: run.light > 0
+      action, time: actionTime, lantern: run.light > 0
     });
-    const lightX = heroX + (action === "slide" ? 15 : 13);
-    const lightY = heroY - (action === "slide" ? 9 : 15);
-    illuminate(lightX, lightY, run.light);
+    illuminate(lantern.x, lantern.y, run.light);
+    drawLanternReflection(lantern, run.light);
 
     for (const obstacle of visibleObstacles) {
       sprites.drawObstacleContour(context, obstacle);
@@ -377,12 +405,12 @@
     const cameraX = 162;
     const id = characters[selectedIndex].id;
     scenery.draw(context, { level: 0, cameraX, time: animationTime, finishX: finish });
-    sprites.drawCharacter(context, { id, x: 126, y: ground, action: "idle", time: animationTime });
-    illuminate(139, ground - 15, 1);
+    const lantern = sprites.drawCharacter(context, { id, x: 126, y: ground, action: "idle", time: animationTime });
+    illuminate(lantern.x, lantern.y, 1);
+    drawLanternReflection(lantern, 1);
     sprites.drawMatch(context, { x: 297, y: ground - 18, time: animationTime });
     menuPreviewTime = animationTime;
-    previewContext.clearRect(0, 0, preview.width, preview.height);
-    sprites.drawCharacter(previewContext, { id, x: 32, y: 47, action: "idle", time: animationTime, lantern: false });
+    portraits.draw(previewContext, { id, time: animationTime });
   }
 
   function drawFinale() {
