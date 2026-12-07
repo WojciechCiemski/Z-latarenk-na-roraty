@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="Wybierz postać, zbieraj zapałki i dobiegnij na roraty w zimowym miasteczku.">
+  <title>Z latarenką na roraty</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./scenery.js" defer></script>
+  <script src="./sprites.js" defer></script>
+  <script src="./audio.js" defer></script>
+  <script src="./levels.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="game" id="game" data-phase="menu">
+    <header class="topbar">
+      <div class="brand">
+        <span class="lantern-icon" aria-hidden="true"></span>
+        <h1>Z latarenką na roraty</h1>
+      </div>
+      <div class="topbar-controls">
+        <button class="utility" id="mute" type="button" aria-pressed="false">Dźwięk <span id="sound-status">wł.</span></button>
+        <button class="utility" id="pause" type="button" hidden>Pauza</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="viewport" aria-label="Plansza gry">
+        <canvas id="scene" width="480" height="270" aria-label="Zimowe miasteczko w pixel arcie">
+          Do gry potrzebna jest przeglądarka obsługująca Canvas.
+        </canvas>
+        <div class="hud" id="hud" hidden>
+          <div class="light-panel" id="light-panel">
+            <span class="lantern-icon lantern-icon-small" aria-hidden="true"></span>
+            <div class="light-reading">
+              <span class="light-title">Światło</span>
+              <div class="meter" id="light-meter" role="progressbar" aria-label="Światło latarenki" aria-valuenow="100">
+                <span id="light-fill"></span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-label" id="stage-label"></div>
+        </div>
+        <p class="prompt" id="prompt" role="status" hidden></p>
+        <div class="touch-controls" id="touch-controls" hidden>
+          <button type="button" data-action="slide"><span aria-hidden="true">↓</span> Ślizg</button>
+          <button type="button" data-action="jump"><span aria-hidden="true">↑</span> Skok</button>
+        </div>
+        <div class="shade" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+          <div class="dialog-card">
+            <h2 id="dialog-title"></h2>
+            <p id="dialog-text"></p>
+            <div class="dialog-actions">
+              <button class="primary" type="button" id="dialog-continue"></button>
+              <button class="utility" type="button" id="dialog-menu">Wybierz postać</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="selection" id="selection" aria-labelledby="selection-title">
+        <div>
+          <h2 id="selection-title">Wybierz postać</h2>
+          <p>Po drodze na roraty zbieraj zapałki, żeby latarenka świeciła aż do kościoła.</p>
+        </div>
+        <div class="roster" id="roster" role="group" aria-labelledby="selection-title"></div>
+        <button class="primary start" type="button" id="start">Graj <span aria-hidden="true">→</span></button>
+        <details class="music-credits">
+          <summary>Muzyka i licencje</summary>
+          <ul>
+            <li>„Wintery loop” — Emma_MA. <a href="https://opengameart.org/content/wintery-loop">Źródło</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+            <li>„First Snow” by Scott Buckley — released under CC-BY 4.0. <a href="https://www.scottbuckley.com.au/library/first-snow/">scottbuckley.com.au</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+    <footer class="keyboard-hint" id="keyboard-hint">
+      <span><kbd>Spacja</kbd> <span class="key-arrow"><kbd>↑</kbd></span> Skok</span>
+      <span><kbd>↓</kbd> Ślizg</span>
+    </footer>
+
+    <div class="orientation" id="orientation" hidden>
+      <div>
+        <span class="rotate-icon" aria-hidden="true">↻</span>
+        <h2>Obróć tablet poziomo</h2>
+        <p>W poziomie widać więcej drogi przed postacią.</p>
+      </div>
+    </div>
+
+    <noscript>Włącz JavaScript w przeglądarce, żeby zagrać.</noscript>
+  </main>
+</body>
+</html>
